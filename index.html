@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO -->
+  <title>Simulateur de Crédit Immobilier Gratuit — IMO</title>
+  <meta name="description" content="Calculez vos mensualités, le coût total et le tableau d'amortissement de votre crédit immobilier. Simulateur gratuit, sans inscription, avec taux d'endettement et remboursement anticipé.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://YOUR-DOMAIN.com/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://YOUR-DOMAIN.com/">
+  <meta property="og:title" content="Simulateur de Crédit Immobilier Gratuit — IMO">
+  <meta property="og:description" content="Calculez vos mensualités, le coût total et le tableau d'amortissement de votre crédit immobilier. Gratuit, sans inscription.">
+  <meta property="og:locale" content="fr_FR">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Simulateur de Crédit Immobilier Gratuit — IMO">
+  <meta name="twitter:description" content="Calculez vos mensualités, le coût total et votre tableau d'amortissement.">
+
+  <!-- Données structurées -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "IMO — Simulateur de Crédit Immobilier",
+    "description": "Calculez vos mensualités, le coût total et le tableau d'amortissement de votre crédit immobilier.",
+    "url": "https://YOUR-DOMAIN.com/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "inLanguage": "fr-FR"
+  }
+  </script>
+
+  <!-- Performance -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="simulateur">
+
+  <nav>
+    <a href="index.html" class="nav-brand">IMO</a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active"><i class="icon">⌂</i> Simulateur</a></li>
+      <li><a href="epargne.html"><i class="icon">◈</i> Épargne</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="page-title">
+      <h1>Simulateur crédit <span class="tag">IMMOBILIER</span></h1>
+      <p>Calcul de mensualité, coût total et tableau d'amortissement — tout est modifiable.</p>
+    </div>
+
+    <div class="main-grid">
+
+      <!-- ── INPUTS ── -->
+      <aside>
+        <div class="panel">
+          <div class="panel-header">
+            <div class="dot"></div>
+            <h2>Paramètres</h2>
+          </div>
+          <div class="panel-body">
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Prix du logement</span>
+                <span class="control-value" id="lbl-prix">300 000 €</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="sl-prix" min="50000" max="2000000" step="5000" value="300000">
+                <input type="number" class="number-input" id="in-prix" min="50000" max="2000000" step="5000" value="300000">
+              </div>
+              <div class="type-toggle" id="type-bien-toggle" style="margin-top:10px;">
+                <button class="type-btn active" data-type="ancien">Ancien</button>
+                <button class="type-btn" data-type="neuf">Neuf</button>
+              </div>
+              <div class="frais-info">
+                Frais de notaire estimés : <span id="res-frais-notaire">—</span>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Apport personnel</span>
+                <span class="control-value" id="lbl-apport">30 000 €</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="sl-apport" min="0" max="500000" step="1000" value="30000">
+                <input type="number" class="number-input" id="in-apport" min="0" max="500000" step="1000" value="30000">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Taux d'intérêt</span>
+                <span class="control-value" id="lbl-taux">3.50 %</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="sl-taux" min="0.1" max="10" step="0.05" value="3.5">
+                <input type="number" class="number-input" id="in-taux" min="0.1" max="10" step="0.05" value="3.5">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Durée du prêt</span>
+                <span class="control-value" id="lbl-duree">20 ans</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="sl-duree" min="5" max="30" step="1" value="20">
+                <input type="number" class="number-input" id="in-duree" min="5" max="30" step="1" value="20">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Taux assurance</span>
+                <span class="control-value" id="lbl-assurance">0.30 %</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="sl-assurance" min="0" max="1" step="0.01" value="0.3">
+                <input type="number" class="number-input" id="in-assurance" min="0" max="1" step="0.01" value="0.3">
+              </div>
+            </div>
+
+            <div class="control-separator"></div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Salaire mensuel net</span>
+                <span class="control-value" id="lbl-salaire">3 500 €</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="sl-salaire" min="1000" max="20000" step="100" value="3500">
+                <input type="number" class="number-input" id="in-salaire" min="1000" max="20000" step="100" value="3500">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Autres charges mensuelles</span>
+                <span class="control-value" id="lbl-charges">0 €</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="sl-charges" min="0" max="3000" step="50" value="0">
+                <input type="number" class="number-input" id="in-charges" min="0" max="3000" step="50" value="0">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label" style="margin-bottom:8px;">
+                <span>Situation du foyer</span>
+              </div>
+              <div class="type-toggle" id="foyer-toggle">
+                <button class="type-btn active" data-foyer="seul">Seul</button>
+                <button class="type-btn" data-foyer="couple">Couple</button>
+              </div>
+            </div>
+
+            <div class="control-group" id="co-salaire-group" style="display:none;">
+              <div class="control-label">
+                <span>Salaire co-emprunteur</span>
+                <span class="control-value" id="lbl-salaire2">2 500 €</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="sl-salaire2" min="500" max="20000" step="100" value="2500">
+                <input type="number" class="number-input" id="in-salaire2" min="500" max="20000" step="100" value="2500">
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </aside>
+
+      <!-- ── RESULTS ── -->
+      <section>
+
+        <!-- Hero stat -->
+        <div class="stat-hero">
+          <div class="label">Mensualité totale</div>
+          <div class="value" id="res-mensualite">—</div>
+          <div class="sub" id="res-mensualite-sub">dont — crédit + — assurance</div>
+        </div>
+
+        <!-- Stat grid -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Montant emprunté</div>
+            <div class="stat-value" id="res-capital">—</div>
+            <div class="stat-sub" id="res-apport-pct">—</div>
+          </div>
+          <div class="stat-card accent">
+            <div class="stat-label">Coût total crédit</div>
+            <div class="stat-value" id="res-cout-credit">—</div>
+            <div class="stat-sub">intérêts + assurance</div>
+          </div>
+          <div class="stat-card teal">
+            <div class="stat-label">Intérêts totaux</div>
+            <div class="stat-value" id="res-interets">—</div>
+            <div class="stat-sub" id="res-interets-sub">—</div>
+          </div>
+          <div class="stat-card amber">
+            <div class="stat-label">Coût total opération</div>
+            <div class="stat-value" id="res-total">—</div>
+            <div class="stat-sub" id="res-total-sub">—</div>
+          </div>
+        </div>
+
+        <!-- Endettement panel -->
+        <div class="panel panel-endettement">
+          <div class="panel-header">
+            <div class="dot" id="endet-dot"></div>
+            <h2>Taux d'endettement</h2>
+            <span class="endet-badge" id="endet-badge">—</span>
+          </div>
+          <div class="panel-body">
+            <div class="endet-bar-wrap">
+              <div class="endet-bar-track">
+                <div class="endet-bar-fill" id="endet-bar"></div>
+                <div class="endet-bar-limit" style="left:35%"></div>
+              </div>
+              <div class="endet-bar-labels">
+                <span>0 %</span>
+                <span class="limit-label">35 %</span>
+                <span>100 %</span>
+              </div>
+            </div>
+            <div class="stats-grid" style="margin-top:16px;margin-bottom:0;">
+              <div class="stat-card">
+                <div class="stat-label">Reste à vivre</div>
+                <div class="stat-value" id="res-rav">—</div>
+                <div class="stat-sub">après mensualité + charges</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Capacité emprunt max</div>
+                <div class="stat-value" id="res-cap-max">—</div>
+                <div class="stat-sub">à 35 % d'endettement</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Mensualité max (35 %)</div>
+                <div class="stat-value" id="res-mens-max">—</div>
+                <div class="stat-sub" id="res-mens-max-sub">—</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Salaire nécessaire</div>
+                <div class="stat-value" id="res-sal-nec">—</div>
+                <div class="stat-sub">pour passer à ≤ 35 %</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Capital restant chart -->
+        <div class="panel">
+          <div class="panel-header">
+            <div class="dot" style="background:var(--teal)"></div>
+            <h2>Évolution du crédit</h2>
+          </div>
+          <div class="panel-body" style="padding:20px;">
+            <div class="chart-full" style="height:220px;">
+              <canvas id="chartCapital"></canvas>
+            </div>
+            <div style="display:flex;gap:24px;margin-top:14px;padding-left:4px;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div style="width:20px;height:3px;background:#3b82f6;border-radius:2px;"></div>
+                <span style="font-size:11px;color:var(--text-secondary);font-weight:600;letter-spacing:0.05em;">Capital restant</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div style="width:20px;height:3px;background:#14b8a6;border-radius:2px;"></div>
+                <span style="font-size:11px;color:var(--text-secondary);font-weight:600;letter-spacing:0.05em;">Intérêts cumulés</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Donut chart panel -->
+        <div class="panel">
+          <div class="panel-header">
+            <div class="dot"></div>
+            <h2>Répartition du coût</h2>
+          </div>
+          <div class="chart-container">
+            <div class="chart-donut-wrap">
+              <canvas id="chartDonut"></canvas>
+              <div class="chart-donut-center">
+                <span class="pct" id="donut-pct">—</span>
+                <span class="lbl">intérêts</span>
+              </div>
+            </div>
+            <div class="chart-legend">
+              <div class="legend-item">
+                <div class="legend-dot" style="background:#3b82f6"></div>
+                <div class="legend-info">
+                  <div class="legend-name">Capital</div>
+                  <div class="legend-val" id="leg-capital">—</div>
+                </div>
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background:#14b8a6"></div>
+                <div class="legend-info">
+                  <div class="legend-name">Intérêts</div>
+                  <div class="legend-val" id="leg-interets">—</div>
+                </div>
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background:#f59e0b"></div>
+                <div class="legend-info">
+                  <div class="legend-name">Assurance</div>
+                  <div class="legend-val" id="leg-assurance">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+
+    <!-- ── REMBOURSEMENT ANTICIPÉ ── -->
+    <div class="amort-section" style="margin-top:20px;">
+      <button class="amort-toggle" id="remb-toggle">
+        <span>Simuler un remboursement anticipé</span>
+        <i class="arrow">▼</i>
+      </button>
+      <div class="amort-body" id="remb-body">
+        <div style="padding:22px;">
+          <div class="control-group" style="margin-bottom:20px;">
+            <div class="control-label">
+              <span>Versement supplémentaire / mois</span>
+              <span class="control-value" id="lbl-extra">0 €</span>
+            </div>
+            <div class="slider-row">
+              <input type="range" id="sl-extra" min="0" max="3000" step="50" value="0">
+              <input type="number" class="number-input" id="in-extra" min="0" max="3000" step="50" value="0">
+            </div>
+          </div>
+          <div class="stats-grid" style="margin-bottom:0;">
+            <div class="stat-card teal">
+              <div class="stat-label">Durée effective</div>
+              <div class="stat-value" id="remb-duree">—</div>
+              <div class="stat-sub" id="remb-duree-sub">—</div>
+            </div>
+            <div class="stat-card accent">
+              <div class="stat-label">Temps économisé</div>
+              <div class="stat-value" id="remb-tps">—</div>
+              <div class="stat-sub">mois gagnés</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Intérêts économisés</div>
+              <div class="stat-value" id="remb-int">—</div>
+              <div class="stat-sub">sur la durée totale</div>
+            </div>
+            <div class="stat-card amber">
+              <div class="stat-label">Coût total extra</div>
+              <div class="stat-value" id="remb-cout-extra">—</div>
+              <div class="stat-sub" id="remb-roi">ROI : —</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── AMORTISSEMENT ── -->
+    <div class="amort-section">
+      <button class="amort-toggle" id="amort-toggle">
+        <span>Tableau d'amortissement (annuel)</span>
+        <i class="arrow">▼</i>
+      </button>
+      <div class="amort-body" id="amort-body">
+        <table>
+          <thead>
+            <tr>
+              <th>Année</th>
+              <th>Mensualité</th>
+              <th>Capital remb.</th>
+              <th>Intérêts</th>
+              <th>Assurance</th>
+              <th>Capital restant</th>
+            </tr>
+          </thead>
+          <tbody id="amort-tbody">
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO -->
+  <title>Simulateur d'Épargne Immobilière Gratuit — IMO</title>
+  <meta name="description" content="Projetez la croissance de votre épargne et calculez quand vous atteindrez votre apport immobilier. Simulateur gratuit avec jalons, rendement et versements exceptionnels.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://YOUR-DOMAIN.com/epargne.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://YOUR-DOMAIN.com/epargne.html">
+  <meta property="og:title" content="Simulateur d'Épargne Immobilière Gratuit — IMO">
+  <meta property="og:description" content="Projetez la croissance de votre épargne et calculez quand vous atteindrez votre apport immobilier.">
+  <meta property="og:locale" content="fr_FR">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Simulateur d'Épargne Immobilière Gratuit — IMO">
+  <meta name="twitter:description" content="Projetez la croissance de votre épargne et calculez quand vous atteindrez votre apport immobilier.">
+
+  <!-- Données structurées -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "IMO — Simulateur d'Épargne Immobilière",
+    "description": "Projetez la croissance de votre épargne et calculez quand vous atteindrez votre apport immobilier.",
+    "url": "https://YOUR-DOMAIN.com/epargne.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "inLanguage": "fr-FR"
+  }
+  </script>
+
+  <!-- Performance -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="epargne">
+
+  <nav>
+    <a href="index.html" class="nav-brand">IMO</a>
+    <ul class="nav-links">
+      <li><a href="index.html"><i class="icon">⌂</i> Simulateur</a></li>
+      <li><a href="epargne.html" class="active"><i class="icon">◈</i> Épargne</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="page-title">
+      <h1>Projection épargne <span class="tag">PRÉDICTION</span></h1>
+      <p>Visualise la croissance de ton épargne et la date d'atteinte de ton apport cible.</p>
+    </div>
+
+    <div class="epargne-grid">
+
+      <!-- ── INPUTS ── -->
+      <aside>
+        <div class="panel">
+          <div class="panel-header">
+            <div class="dot"></div>
+            <h2>Paramètres</h2>
+          </div>
+          <div class="panel-body">
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Épargne actuelle</span>
+                <span class="control-value" id="lbl-initial">10 000 €</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="sl-initial" min="0" max="200000" step="500" value="10000">
+                <input type="number" class="number-input" id="in-initial" min="0" max="200000" step="500" value="10000">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Versement mensuel</span>
+                <span class="control-value" id="lbl-mensuel">500 €</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="sl-mensuel" min="0" max="5000" step="50" value="500">
+                <input type="number" class="number-input" id="in-mensuel" min="0" max="5000" step="50" value="500">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Augmentation annuelle</span>
+                <span class="control-value" id="lbl-augment">0.00 %</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="sl-augment" min="0" max="15" step="0.5" value="0">
+                <input type="number" class="number-input" id="in-augment" min="0" max="15" step="0.5" value="0">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Rendement annuel</span>
+                <span class="control-value" id="lbl-rendement">2.00 %</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="sl-rendement" min="0" max="10" step="0.1" value="2">
+                <input type="number" class="number-input" id="in-rendement" min="0" max="10" step="0.1" value="2">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Apport cible</span>
+                <span class="control-value" id="lbl-cible">50 000 €</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="sl-cible" min="5000" max="500000" step="5000" value="50000">
+                <input type="number" class="number-input" id="in-cible" min="5000" max="500000" step="5000" value="50000">
+              </div>
+            </div>
+
+            <div class="control-separator" style="margin-top:8px;"></div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Versement exceptionnel</span>
+                <span class="control-value" id="lbl-bonus">0 €</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="sl-bonus" min="0" max="50000" step="500" value="0">
+                <input type="number" class="number-input" id="in-bonus" min="0" max="50000" step="500" value="0">
+              </div>
+              <div class="bonus-year-row">
+                <span>À l'année</span>
+                <input type="number" id="in-bonus-annee" class="number-input" min="1" max="30" value="2" style="width:64px;">
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Résumé par jalons -->
+        <div class="panel" style="margin-top:16px;">
+          <div class="panel-header">
+            <div class="dot" style="background:var(--teal)"></div>
+            <h2>Jalons</h2>
+          </div>
+          <div class="panel-body" style="padding:16px;">
+            <div class="savings-milestones">
+              <div class="milestone-card">
+                <div class="milestone-year">5 ans</div>
+                <div class="milestone-amount" id="m-5ans">—</div>
+                <div class="milestone-brut" id="m-5ans-brut">—</div>
+              </div>
+              <div class="milestone-card">
+                <div class="milestone-year">10 ans</div>
+                <div class="milestone-amount" id="m-10ans">—</div>
+                <div class="milestone-brut" id="m-10ans-brut">—</div>
+              </div>
+              <div class="milestone-card">
+                <div class="milestone-year">20 ans</div>
+                <div class="milestone-amount" id="m-20ans">—</div>
+                <div class="milestone-brut" id="m-20ans-brut">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ── RESULTS ── -->
+      <section>
+
+        <!-- Target badge -->
+        <div class="target-badge" id="target-badge">
+          <span class="icon">◎</span>
+          <div class="info">
+            <div class="top" id="badge-label">Apport atteint dans</div>
+            <div class="bottom" id="badge-value">—</div>
+          </div>
+        </div>
+
+        <!-- Line chart -->
+        <div class="panel">
+          <div class="panel-header">
+            <div class="dot" style="background:var(--teal)"></div>
+            <h2>Projection sur 30 ans</h2>
+          </div>
+          <div class="panel-body" style="padding:20px;">
+            <div class="chart-full">
+              <canvas id="chartLine"></canvas>
+            </div>
+            <!-- Chart legend -->
+            <div style="display:flex;gap:24px;margin-top:16px;padding-left:4px;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div style="width:20px;height:3px;background:#3b82f6;border-radius:2px;"></div>
+                <span style="font-size:11px;color:var(--text-secondary);font-weight:600;letter-spacing:0.05em;">Avec rendement</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div style="width:20px;height:3px;background:#475569;border-radius:2px;border:1px dashed #64748b;"></div>
+                <span style="font-size:11px;color:var(--text-secondary);font-weight:600;letter-spacing:0.05em;">Sans rendement</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div style="width:20px;height:2px;background:#f59e0b;border-radius:2px;"></div>
+                <span style="font-size:11px;color:var(--text-secondary);font-weight:600;letter-spacing:0.05em;">Apport cible</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
