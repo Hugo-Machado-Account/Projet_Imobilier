@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hugo-machado-account.github.io/Imobilier/sitemap.xml
+Sitemap: https://hugo-machado-account.github.io/Projet_Imobilier/sitemap.xml
