@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: http://hma.imo.fr//sitemap.xml
+Sitemap: https://hugo-machado-account.github.io/Imobilier/sitemap.xml
